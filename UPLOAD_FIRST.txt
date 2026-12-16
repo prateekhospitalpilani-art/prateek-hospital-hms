@@ -1,0 +1,6 @@
+Prateek Hospital HMS - upload these files to the ROOT of your new GitHub repository.
+Do not upload this folder as a nested folder. Extract the ZIP first, then upload its contents.
+Before deploying, edit config.js and replace the two placeholders with your Supabase Project URL and Publishable Key.
+Never use a Supabase Secret/service_role key in browser code.
+The included schema.sql matches the SQL schema already run in your Supabase project.
+This is a starter, not production-certified. Do not enter real patient data until security, access, backups, and clinical workflows have been reviewed and tested.
