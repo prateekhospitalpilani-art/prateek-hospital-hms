@@ -2,7 +2,12 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_ANON_KEY.includes('PASTE_');
-if(!configured){$('#loginMsg').textContent='Configure config.js with your Supabase URL and publishable key first.';$('#setupNotice').classList.remove('hidden')}
+if(configured){
+  $('#setupNotice').classList.add('hidden');
+}else{
+  $('#loginMsg').textContent='Configure config.js with your Supabase URL and publishable key first.';
+  $('#setupNotice').classList.remove('hidden');
+}
 const sb=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let profile=null, patients=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
