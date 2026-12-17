@@ -66,14 +66,22 @@ window.printOpd = async function(id) {
       <head>
         <title>OPD Slip - Prateek Hospital</title>
         <style>
-          body { font-family: Arial; padding: 25px; color: #222; }
-          h2, h3, p { text-align: center; margin: 5px; }
-          hr { margin: 15px 0; }
-          table { width: 100%; border-collapse: collapse; }
-          td { padding: 9px; border: 1px solid #ccc; }
-          .label { font-weight: bold; width: 35%; }
-          .sign { margin-top: 65px; text-align: right; }
-          @media print { button { display:none; } }
+          table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+}
+td {
+  padding: 7px;
+  border: 1px solid #ccc;
+  overflow-wrap: anywhere;
+}
+.label {
+  font-weight: bold;
+  width: 18%;
+  background: #f2f2f2;
+}
         </style>
       </head>
       <body>
@@ -82,18 +90,48 @@ window.printOpd = async function(id) {
         <hr>
         <h3>OPD CONSULTATION SLIP</h3>
         <table>
-          <tr><td class="label">Patient Name</td><td>${esc(p.full_name)}</td></tr>
-          <tr><td class="label">Patient ID</td><td>${esc(p.patient_code)}</td></tr>
-          <tr><td class="label">Mobile</td><td>${esc(p.mobile)}</td></tr>
-          <tr><td class="label">Visit Code</td><td>${esc(x.visit_code)}</td></tr>
-          <tr><td class="label">Visit Date</td><td>${esc(x.visit_date)}</td></tr>
-          <tr><td class="label">Doctor</td><td>${esc(x.doctor_name)}</td></tr>
-          <tr><td class="label">Complaints</td><td>${esc(x.complaints)}</td></tr>
-          <tr><td class="label">Diagnosis</td><td>${esc(x.diagnosis)}</td></tr>
-          <tr><td class="label">Blood Pressure</td><td>${esc(x.blood_pressure)}</td></tr>
-          <tr><td class="label">Temperature</td><td>${esc(x.temperature)}</td></tr>
-          <tr><td class="label">Prescription / Advice</td><td>${esc(x.prescription)}</td></tr>
-          <tr><td class="label">Consultation Fee</td><td>Rs. ${esc(x.consultation_fee)}</td></tr>
+         <table>
+  <tr>
+    <td class="label">Patient Name</td>
+    <td>${esc(p.full_name)}</td>
+    <td class="label">Patient ID</td>
+    <td>${esc(p.patient_code)}</td>
+  </tr>
+  <tr>
+    <td class="label">Mobile</td>
+    <td>${esc(p.mobile)}</td>
+    <td class="label">Visit Code</td>
+    <td>${esc(x.visit_code)}</td>
+  </tr>
+  <tr>
+    <td class="label">Visit Date</td>
+    <td>${esc(x.visit_date)}</td>
+    <td class="label">Doctor</td>
+    <td>${esc(x.doctor_name)}</td>
+  </tr>
+  <tr>
+    <td class="label">Blood Pressure</td>
+    <td>${esc(x.blood_pressure)}</td>
+    <td class="label">Temperature</td>
+    <td>${esc(x.temperature)}</td>
+  </tr>
+  <tr>
+    <td class="label">Complaints</td>
+    <td colspan="3">${esc(x.complaints)}</td>
+  </tr>
+  <tr>
+    <td class="label">Diagnosis</td>
+    <td colspan="3">${esc(x.diagnosis)}</td>
+  </tr>
+  <tr>
+    <td class="label">Prescription / Advice</td>
+    <td colspan="3">${esc(x.prescription)}</td>
+  </tr>
+  <tr>
+    <td class="label">Consultation Fee</td>
+    <td colspan="3">Rs. ${esc(x.consultation_fee)}</td>
+  </tr>
+</table>
         </table>
         <div class="sign">Doctor's Signature</div>
         <script>window.onload = function(){ window.print(); }<\/script>
