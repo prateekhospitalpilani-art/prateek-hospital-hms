@@ -42,3 +42,68 @@ submit('#labForm','lab_reports',['admin','lab'],x=>({report_code:'LAB-'+Date.now
 submit('#imagingForm','imaging_reports',['admin','radiology'],x=>({...x,report_code:'IMG-'+Date.now()}));
 submit('#medicineForm','medicines',['admin','pharmacy'],x=>({...x,stock_quantity:Number(x.stock_quantity||0),sale_price:Number(x.sale_price||0)}));
 if(sb){sb.auth.onAuthStateChange(()=>{});start()}
+window.printOpd = async function(id) {
+  const w = window.open('', '_blank');
+  if (!w) {
+    alert('Please allow pop-ups to print OPD slip.');
+    return;
+  }
+
+  try {
+    const {data:x, error} = await sb
+      .from('opd_visits')
+      .select('*, patients(*)')
+      .eq('id', id)
+      .single();
+
+    if (error) throw error;
+
+    const p = x.patients || {};
+
+    w.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>OPD Slip - Prateek Hospital</title>
+        <style>
+          body { font-family: Arial; padding: 25px; color: #222; }
+          h2, h3, p { text-align: center; margin: 5px; }
+          hr { margin: 15px 0; }
+          table { width: 100%; border-collapse: collapse; }
+          td { padding: 9px; border: 1px solid #ccc; }
+          .label { font-weight: bold; width: 35%; }
+          .sign { margin-top: 65px; text-align: right; }
+          @media print { button { display:none; } }
+        </style>
+      </head>
+      <body>
+        <h2>PRATEEK HOSPITAL AND RESEARCH CENTRE</h2>
+        <p>Near Bhagat Singh Circle, Pilani (Rajasthan) – 333031</p>
+        <hr>
+        <h3>OPD CONSULTATION SLIP</h3>
+        <table>
+          <tr><td class="label">Patient Name</td><td>${esc(p.full_name)}</td></tr>
+          <tr><td class="label">Patient ID</td><td>${esc(p.patient_code)}</td></tr>
+          <tr><td class="label">Mobile</td><td>${esc(p.mobile)}</td></tr>
+          <tr><td class="label">Visit Code</td><td>${esc(x.visit_code)}</td></tr>
+          <tr><td class="label">Visit Date</td><td>${esc(x.visit_date)}</td></tr>
+          <tr><td class="label">Doctor</td><td>${esc(x.doctor_name)}</td></tr>
+          <tr><td class="label">Complaints</td><td>${esc(x.complaints)}</td></tr>
+          <tr><td class="label">Diagnosis</td><td>${esc(x.diagnosis)}</td></tr>
+          <tr><td class="label">Blood Pressure</td><td>${esc(x.blood_pressure)}</td></tr>
+          <tr><td class="label">Temperature</td><td>${esc(x.temperature)}</td></tr>
+          <tr><td class="label">Prescription / Advice</td><td>${esc(x.prescription)}</td></tr>
+          <tr><td class="label">Consultation Fee</td><td>Rs. ${esc(x.consultation_fee)}</td></tr>
+        </table>
+        <div class="sign">Doctor's Signature</div>
+        <script>window.onload = function(){ window.print(); }<\/script>
+      </body>
+      </html>
+    `);
+
+    w.document.close();
+  } catch(e) {
+    w.close();
+    alert('OPD Slip Error: ' + e.message);
+  }
+};
